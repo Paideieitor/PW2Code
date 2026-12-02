@@ -40,6 +40,7 @@ extern "C" BattleEventHandlerTableEntry* EventAddSpeedSwap(u32* handlerAmount);
 extern "C" BattleEventHandlerTableEntry* EventAddPurify(u32* handlerAmount);
 extern "C" BattleEventHandlerTableEntry* EventAddRevelationDance(u32* handlerAmount);
 extern "C" BattleEventHandlerTableEntry* EventAddCoreEnforcer(u32* handlerAmount);
+extern "C" BattleEventHandlerTableEntry* EventAddInstruct(u32* handlerAmount);
 
 extern "C" BattleEventHandlerTableEntry* EventAddPlasmaFist(u32* handlerAmount);
 

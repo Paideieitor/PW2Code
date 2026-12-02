@@ -192,6 +192,7 @@ extern "C" void CureDependentCondition(BattleMon* battleMon, CONDITION condition
 extern "C" u32 BattleMon_GetStatStageVolumeToMax(BattleMon* battleMon, StatStage stat);
 extern "C" u16 BattleMon_GetPokeType(BattleMon* battleMon);
 extern "C" u32 BattleMon_GetStatsForCritDamage(BattleMon* battleMon, BattleMonValue statStage);
+extern "C" u32 BattleMon_GetMoveCurrentPPByID(BattleMon* battleMon, MOVE_ID moveID);
 
 extern "C" void CureStatusCondition(BattleMon* battleMon);
 

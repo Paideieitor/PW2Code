@@ -19,7 +19,7 @@ extern "C" void HandlerDancerCheckMove(BattleEventItem * item, ServerFlow * serv
                 return;
             }
 
-            // The slowest Dancer Pokémon must move first, 
+            // The last extra action must move first, 
             // so we move all extra actions back and add the newest one to the start
             ShiftExtraActionOrders();
 

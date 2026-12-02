@@ -364,6 +364,17 @@ struct HandlerParam_SetStat {
   HandlerParam_StrParams exStr;
 };
 
+struct HandlerParam_AddAnimation {
+  HandlerParam_Header header;
+  u16 animIdx;
+  u8 posFrom;
+  u8 posTo;
+  u16 reserverdQueuePos;
+  u8 queueReserve;
+  u8 msgWinVanish;
+  HandlerParam_StrParams exStr;
+};
+
 extern "C" HandlerParam_Header* BattleHandler_PushWork(ServerFlow* serverFlow, BattleHandlerEffect battleHandler, u32 currentSlot);
 extern "C" void BattleHandler_PopWork(ServerFlow* serverFlow, void* handlerParms);
 extern "C" void BattleHandler_PushRun(ServerFlow* serverFlow, BattleHandlerEffect effect, u32 pokemonSlot);

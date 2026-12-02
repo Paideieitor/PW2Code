@@ -650,6 +650,7 @@ enum MoveFlag : u32
     FLAG_WIND = 0x14,
     FLAG_SHARP = 0x15,
     FLAG_PROTECT = 0x16,
+    FLAG_CANT_INSTRUCT = 0x17,
 };
 
 enum MoveField : u32

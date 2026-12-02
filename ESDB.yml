@@ -3934,3 +3934,6 @@ Symbols:
   - Name: ServerDisplay_MoveExecuteFailMessage
     Segment: 0xA7
     Address: 0x21a4005
+  - Name: BattleMon_GetMoveCurrentPPByID
+    Segment: 0xA7
+    Address: 0x21bade1
