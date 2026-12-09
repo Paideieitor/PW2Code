@@ -17,8 +17,8 @@ extern "C" void HandlerBeakBlast(BattleEventItem* item, ServerFlow* serverFlow, 
             BattleHandler_PopWork(serverFlow, addAnimation);
         }
         HandlerParam_Message* message = (HandlerParam_Message*)BattleHandler_PushWork(serverFlow, EFFECT_MESSAGE, pokemonSlot);
-        BattleHandlerString_Init(&message->str, 2u, BATTLE_BEAK_BLAST_MSGID);
-        BattleHandlerString_AddArg(&message->str, pokemonSlot);
+        BattleHandler_StrSetup(&message->str, 2u, BATTLE_BEAK_BLAST_MSGID);
+        BattleHandler_AddArg(&message->str, pokemonSlot);
         BattleHandler_PopWork(serverFlow, message);
         // TODO: Add burning pos effect
     }

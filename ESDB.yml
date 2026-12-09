@@ -3937,3 +3937,6 @@ Symbols:
   - Name: BattleMon_GetMoveCurrentPPByID
     Segment: 0xA7
     Address: 0x21bade1
+  - Name: BattleMon_IsHiding
+    Segment: 0xA7
+    Address: 0x21bb471

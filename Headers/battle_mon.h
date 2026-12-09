@@ -180,6 +180,7 @@ extern "C" void BattleMon_ClearComboMoveData(BattleMon * battleMon);
 extern "C" void BattleMon_IllusionBreak(BattleMon * battleMon);
 extern "C" void BattleMon_RemoveSubstitute(BattleMon * battleMon);
 extern "C" CONDITION_FLAG BattleMon_GetHideCondition(BattleMon * battleMon);
+extern "C" u32 BattleMon_IsHiding(BattleMon* battleMon);
 extern "C" void BattleMon_ChangeAbility(BattleMon* battleMon, u16 ability);
 extern "C" void BattleMon_SetMovesAndPP(BattleMon* battleMon);
 extern "C" u32 BattleMon_GetRealStat(BattleMon* battleMon, BattleMonValue statStage);

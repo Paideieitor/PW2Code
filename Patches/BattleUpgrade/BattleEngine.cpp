@@ -3913,6 +3913,7 @@ AbilityEventAddTableExt abilityEventAddTableExt[]{
     { ABIL_FIRE_MANE, EventAddFireMane, "Abilities/TypeBoost" },
     { ABIL_SPICY_SPRAY, EventAddSpicySpray, "Abilities/SpicySpray" },
     { ABIL_AURA_GUARD, EventAddAuraGuard, "Abilities/AuraGuard" },
+    { ABIL_SPECIAL_ORDER, EventAddSpecialOrder, "Abilities/SpecialOrder" },
 };
 
 extern "C" BattleEventItem * GetAbiltiyEvent(BattleMon * battleMon, ABILITY ability, AbilityEventAddFunc func) {
