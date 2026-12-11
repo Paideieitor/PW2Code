@@ -530,6 +530,7 @@ extern "C" b32 CommonConditionCodeMatch(ServerFlow* serverFlow, u32 pokemonSlot,
 extern "C" b32 CommonDamageRecoverCheck(ServerFlow* serverFlow, u32 pokemonSlot, POKE_TYPE pokeType);
 extern "C" void CommonTypeRecoverHP(ServerFlow* serverFlow, u32 pokemonSlot, u32 hearPercent);
 extern "C" void CommonWeatherRecoveryAbility(ServerFlow* serverFlow, u32 pokemonSlot, WEATHER weather);
+extern "C" void CommonContactStatusAbility(ServerFlow* serverFlow, u32 currentSlot, CONDITION condition, ConditionData condData, u8 effectChance);
 
 extern "C" b32 AbilityEvent_RollEffectChance(ServerFlow* serverFlow, u32 effectChance);
 

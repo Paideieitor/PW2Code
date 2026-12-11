@@ -106,6 +106,10 @@ struct BattleFieldExt
 
     // Condition expansion
     BattleCondition conditionsExt[BATTLE_MAX_SLOTS];
+
+    // Moves like Beak Blast and Shell Trap
+    u32 fullTurnMoveFlag;
+
 #endif // EXPAND_MOVES
 };
 
@@ -214,6 +218,10 @@ extern "C" void BattleField_SetConsumedBerryFlag(u32 battleSlot);
 
 extern "C" POKE_TYPE BattleField_GetExtraType(u32 battleSlot);
 extern "C" void BattleField_SetExtraType(u32 battleSlot, POKE_TYPE type);
+
+extern "C" void BattleField_SetFullTurnMoveFlag(u32 battleSlot);
+extern "C" void BattleField_ResetFullTurnMoveFlag(u32 battleSlot);
+extern "C" u32 BattleField_CheckFullTurnMoveFlag(u32 battleSlot);
 
 #endif // EXPAND_MOVES
 

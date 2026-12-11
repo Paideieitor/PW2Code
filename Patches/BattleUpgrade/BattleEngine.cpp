@@ -861,7 +861,6 @@ extern "C" void ResetExtraActionFlag()
 ActionOrderWork prevActionOrder[PREV_ACTION_MAX];
 char hasPrevAction[BATTLE_MAX_SLOTS];
 
-// TODO: Fix ADD and GET
 extern "C" void AddPrevAction(ActionOrderWork* actOrder) {
     u32 battleSlot = BattleMon_GetID(actOrder->battleMon);
     char orderIdx = PREV_ACTION_MAX;
@@ -1477,6 +1476,16 @@ extern "C" void BattleField_SetExtraType(u32 battleSlot, POKE_TYPE type) {
     g_BattleField->extraTypes[battleSlot] = (u8)type;
 }
 
+extern "C" void BattleField_SetFullTurnMoveFlag(u32 battleSlot) {
+    g_BattleField->fullTurnMoveFlag |= (1 << battleSlot);
+}
+extern "C" void BattleField_ResetFullTurnMoveFlag(u32 battleSlot) {
+    g_BattleField->fullTurnMoveFlag &= ~(1 << battleSlot);
+}
+extern "C" u32 BattleField_CheckFullTurnMoveFlag(u32 battleSlot) {
+    return (g_BattleField->fullTurnMoveFlag >> battleSlot) & 1;
+}
+
 #endif // EXPAND_MOVES
 
 
@@ -1859,6 +1868,8 @@ extern "C" void THUMB_BRANCH_BattleField_InitCore(BattleFieldExt * battleField, 
     sys_memset(battleField->extraTypes, TYPE_NULL, BATTLE_MAX_SLOTS);
 
     sys_memset(battleField->conditionsExt, 0, sizeof(BattleCondition) * BATTLE_MAX_SLOTS);
+
+    battleField->fullTurnMoveFlag = 0;
 #endif 
 }
 
@@ -3122,7 +3133,6 @@ extern "C" u32 THUMB_BRANCH_SAFESTACK_ServerEvent_CalcDamage(ServerFlow * server
 
 #if EXPAND_ITEMS || GRASS_IMMUNE_TO_POWDER || GEN6_OVERCOAT
 
-extern "C" void CommonContactStatusAbility(ServerFlow* serverFlow, u32 currentSlot, CONDITION condition, ConditionData condData, u8 effectChance);
 extern "C" void THUMB_BRANCH_LINK_HandlerEffectSpore_0x44(ServerFlow* serverFlow, u32 defendingSlot, CONDITION condition, ConditionData condData, u8 effectChance) {
     BattleMon* defendingMon = Handler_GetBattleMon(serverFlow, defendingSlot);
     if (defendingMon) {
@@ -3204,26 +3214,6 @@ extern "C" b32 MakesContact(ServerFlow * serverFlow, MOVE_ID moveID, u32 attacki
     return 0;
 }
 
-extern "C" void THUMB_BRANCH_SAFESTACK_CommonContactStatusAbility(ServerFlow * serverFlow, u32 currentSlot, CONDITION condition, ConditionData condData, u8 effectChance) {
-    if (currentSlot == BattleEventVar_GetValue(VAR_DEFENDING_MON) &&
-        !BattleEventVar_GetValue(VAR_SUBSTITUTE_FLAG)) {
-
-        MOVE_ID moveID = BattleEventVar_GetValue(VAR_MOVE_ID);
-        u32 attackingSlot = BattleEventVar_GetValue(VAR_ATTACKING_MON);
-        u32 defendingSlot = BattleEventVar_GetValue(VAR_DEFENDING_MON);
-        if (MakesContact(serverFlow, moveID, attackingSlot, defendingSlot) &&
-            AbilityEvent_RollEffectChance(serverFlow, effectChance)) {
-            HandlerParam_AddCondition* addCondition;
-            addCondition = (HandlerParam_AddCondition*)BattleHandler_PushWork(serverFlow, EFFECT_ADD_CONDITION, currentSlot);
-            addCondition->header.flags |= HANDLER_ABILITY_POPUP_FLAG;
-            addCondition->condition = condition;
-            addCondition->condData = condData;
-            addCondition->almost = 0;
-            addCondition->pokeID = BattleEventVar_GetValue(VAR_ATTACKING_MON);
-            BattleHandler_PopWork(serverFlow, addCondition);
-        }
-    }
-}
 extern "C" void THUMB_BRANCH_HandlerRoughSkin(BattleEventItem * item, ServerFlow * serverFlow, u32 pokemonSlot, u32 * work) {
     if (pokemonSlot == BattleEventVar_GetValue(VAR_DEFENDING_MON) &&
         !BattleEventVar_GetValue(VAR_SUBSTITUTE_FLAG)) {
@@ -6080,6 +6070,7 @@ MoveEventAddTableExt moveEventAddTableExt[] = {
     {MOVE_REVELATION_DANCE, EventAddRevelationDance, "Moves/RevelationDance"},
     {MOVE_CORE_ENFORCER, EventAddCoreEnforcer, "Moves/CoreEnforcer"},
     {MOVE_INSTRUCT, EventAddInstruct, "Moves/Instruct"},
+    {MOVE_BEAK_BLAST, EventAddBeakBlast, "Moves/BeakBlast"},
 
     {MOVE_PSYCHIC_TERRAIN, EventAddPsychicTerrain, "Moves/PsychicTerrain"},
 
@@ -6106,6 +6097,7 @@ PosEffectEventAddTableExt posEffectEventAddTableExt[] = {
     {POSEFF_POWDER, EventAddPosPowder, "Moves/Powder"},
     {POSEFF_BANEFUL_BUNKER, EventAddPosBanefulBunker, "Moves/BanefulBunker"},
     {POSEFF_LASER_FOCUS, EventAddPosLaserFocus, "Moves/LaserFocus"},
+    {POSEFF_BEAK_BLAST, EventAddPosBeakBlast, "Moves/BeakBlast"},
 };
 
 extern "C" void CMD_ACT_MoveAnimStart(BtlvScu * btlvScu, u32 attckViewPos, u32 defViewPos, u16 moveID, u32 moveTarget, u8 effectIndex, u8 zero);
@@ -6670,6 +6662,33 @@ extern "C" void THUMB_BRANCH_HandlerIntimidate(BattleEventItem* item, ServerFlow
     }
 }
 
+// Contact rework
+// Chance variable -> last bit is a flag to disable ability pop up
+extern "C" void THUMB_BRANCH_SAFESTACK_CommonContactStatusAbility(ServerFlow * serverFlow, u32 currentSlot, CONDITION condition, ConditionData condData, u8 chanceAndFlags) {
+    if (currentSlot == BattleEventVar_GetValue(VAR_DEFENDING_MON) &&
+        !BattleEventVar_GetValue(VAR_SUBSTITUTE_FLAG)) {
+
+        u8 disablePopup = chanceAndFlags & 0x80;
+        u8 effectChance = chanceAndFlags & 0x7F;
+
+        MOVE_ID moveID = BattleEventVar_GetValue(VAR_MOVE_ID);
+        u32 attackingSlot = BattleEventVar_GetValue(VAR_ATTACKING_MON);
+        u32 defendingSlot = BattleEventVar_GetValue(VAR_DEFENDING_MON);
+        if (MakesContact(serverFlow, moveID, attackingSlot, defendingSlot) &&
+            AbilityEvent_RollEffectChance(serverFlow, effectChance)) {
+            HandlerParam_AddCondition* addCondition;
+            addCondition = (HandlerParam_AddCondition*)BattleHandler_PushWork(serverFlow, EFFECT_ADD_CONDITION, currentSlot);
+            if (disablePopup == 0) {
+                addCondition->header.flags |= HANDLER_ABILITY_POPUP_FLAG;
+            }
+            addCondition->condition = condition;
+            addCondition->condData = condData;
+            addCondition->almost = 0;
+            addCondition->pokeID = BattleEventVar_GetValue(VAR_ATTACKING_MON);
+            BattleHandler_PopWork(serverFlow, addCondition);
+        }
+    }
+}
 #endif // EXPAND_ABILITIES || EXPAND_ITEMS || EXPAND_MOVES
 
 #if 0 // EXPAND_FIELD_EFFECTS
