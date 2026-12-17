@@ -269,7 +269,7 @@ struct BattleEventHandlerTableEntry
 	BattleEventHandler handler;
 };
 
-typedef b32(*BattleEventSkipCheckHandler)(BattleEventItem* item, void* work, u32 factorType, u32 eventType, u16 subID, u8 pokeID);
+typedef b32(*BattleEventSkipCheckHandler)(BattleEventItem* item, ServerFlow* serverFlow, u32 factorType, u32 eventType, u16 subID, u16 battleSlot);
 
 enum BattleEventItemType : u32
 {
@@ -318,6 +318,7 @@ extern "C" void BattleEvent_PopItem(BattleEventItem * item);
 extern "C" void BattleEventItem_SetTempItemFlag(BattleEventItem* item);
 extern "C" void BattleEventItem_SetWorkValue(BattleEventItem* item, u32 idx, u32 value);
 extern "C" void BattleEventItem_AttachSkipCheckHandler(BattleEventItem* item, BattleEventSkipCheckHandler handler);
+extern "C" void BattleEventItem_DetachSkipCheckHandler(BattleEventItem* item);
 
 extern "C" void BattleEventVar_Push();
 extern "C" void BattleEventVar_Pop();

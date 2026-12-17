@@ -42,6 +42,8 @@ extern "C" BattleEventHandlerTableEntry* EventAddRevelationDance(u32* handlerAmo
 extern "C" BattleEventHandlerTableEntry* EventAddCoreEnforcer(u32* handlerAmount);
 extern "C" BattleEventHandlerTableEntry* EventAddInstruct(u32* handlerAmount);
 extern "C" BattleEventHandlerTableEntry* EventAddBeakBlast(u32* handlerAmount);
+extern "C" BattleEventHandlerTableEntry* EventAddAuroraVeil(u32* handlerAmount);
+extern "C" BattleEventHandlerTableEntry* EventAddShellTrap(u32* handlerAmount);
 
 extern "C" BattleEventHandlerTableEntry* EventAddPlasmaFist(u32* handlerAmount);
 
@@ -51,6 +53,7 @@ extern "C" BattleEventHandlerTableEntry * EventAddDoubleShock(u32 * handlerAmoun
 
 extern "C" BattleEventHandlerTableEntry* EventAddRapidSpinUpdated(u32* handlerAmount);
 extern "C" BattleEventHandlerTableEntry* EventAddDefogUpdated(u32* handlerAmount);
+extern "C" BattleEventHandlerTableEntry* EventAddBrickBreakUpdated(u32* handlerAmount);
 
 extern "C" BattleEventHandlerTableEntry* EventAddPosIonDeluge(u32* handlerAmount);
 extern "C" BattleEventHandlerTableEntry* EventAddPosCraftyShield(u32* handlerAmount);
@@ -61,6 +64,7 @@ extern "C" BattleEventHandlerTableEntry* EventAddPosPowder(u32* handlerAmount);
 extern "C" BattleEventHandlerTableEntry* EventAddPosBanefulBunker(u32* handlerAmount);
 extern "C" BattleEventHandlerTableEntry* EventAddPosLaserFocus(u32* handlerAmount);
 extern "C" BattleEventHandlerTableEntry* EventAddPosBeakBlast(u32* handlerAmount);
+extern "C" BattleEventHandlerTableEntry* EventAddPosShellTrap(u32* handlerAmount);
 
 extern "C" void GetSideBattleSlots(ServerFlow * serverFlow, u32 side, u8 battleSlots[3]);
 extern "C" u32 PosEffect_SetPriority(BattleEventPriority priority, u32 handlerCount);

@@ -3940,3 +3940,18 @@ Symbols:
   - Name: BattleMon_IsHiding
     Segment: 0xA7
     Address: 0x21bb471
+  - Name: BattleEventItem_DetachSkipCheckHandler
+    Segment: 0xA7
+    Address: 0x21bcb75
+  - Name: BattleSideStatus_IsEffectActive
+    Segment: 0xA9
+    Address: 0x6898cf5
+  - Name: CommonScreenEffect
+    Segment: 0xA9
+    Address: 0x6898e55
+  - Name: ActionOrder_SearchByMonID
+    Segment: 0xA7
+    Address: 0x21a04e1
+  - Name: ActionOrderTool_Interrupt
+    Segment: 0xA7
+    Address: 0x21a0671

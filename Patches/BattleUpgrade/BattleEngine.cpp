@@ -337,10 +337,6 @@ extern "C" void THUMB_BRANCH_SAFESTACK_AddExpAndEVs(ServerFlow * serverFlow, Bat
 #if DYNAMIC_SPEED
 
 extern "C" u32 j_j_FaintRecord_GetCount_1(FaintRecord * faintRecord, u32 turn);
-extern "C" u32 Handler_IsPosOpenForRevivedMon(ServerFlow * serverFlow);
-extern "C" void SortActionOrderBySpeed(ServerFlow * serverFlow, ActionOrderWork * actionOrder, u32 remainingActions);
-extern "C" b32 ActionOrder_InterruptReserve(ServerFlow * serverFlow, u32 pokemonSlot);
-extern "C" u32 ActionOrder_SendToLast(ServerFlow * serverFlow, u32 pokemonSlot);
 
 // Records if an InterruptAction event (After You) was triggered in the current turn
 // - Used in [ServerFlow_ActOrderProcMain] & [BattleHandler_InterruptAction]
@@ -2729,6 +2725,7 @@ SideEffectEventAddTableExt sideEffectEventAddTableExt[] = {
 #endif
 #if EXPAND_MOVES
     { SIDEEFF_STICKY_WEB, EventAddSideStickyWeb, 1, "SideEffects/StickyWebSide" },
+    { SIDEEFF_AURORA_VEIL, EventAddSideAuroraVeil, 1, "SideEffects/AuroraVeilSide" },
 #endif
 };
 
@@ -2885,6 +2882,10 @@ extern "C" void THUMB_BRANCH_ServerControl_SideEffectEndMessageCore(ServerFlow* 
         break;
     case SIDEEFF_STICKY_WEB:
         msgID = BATTLE_STICKY_WEB_REMOVE_MSGID + side;
+        side = 0xFFFF0000;
+        break;
+    case SIDEEFF_AURORA_VEIL:
+        msgID = BATTLE_AURORA_VEIL_REMOVE_MSGID + side;
         side = 0xFFFF0000;
         break;
     default:
@@ -5770,7 +5771,7 @@ extern "C" u32 THUMB_BRANCH_LINK_ServerDisplay_SkillSwap_0x20(BattleMon* battleM
 }
 
 extern "C" b32 IsMoldBreakerAffectedAbility(ABILITY ability);
-extern "C" b32 THUMB_BRANCH_SAFESTACK_HandlerMoldBreakerSkipCheck(BattleEventItem* item, ServerFlow* serverFlow, u32 factorType, u32 eventType, u32 subID) {
+extern "C" b32 THUMB_BRANCH_SAFESTACK_HandlerMoldBreakerSkipCheck(BattleEventItem* item, ServerFlow* serverFlow, u32 factorType, u32 eventType, u16 subID, u16 battleSlot) {
     if (factorType == 4 && IsMoldBreakerAffectedAbility(subID)) {
         u32 defendingSlot = serverFlow->setTarget->getIdx;
         if (defendingSlot < BATTLE_MAX_SLOTS && 
@@ -6018,6 +6019,7 @@ struct MoveEventAddTableExt
 };
 MoveEventAddTableExt moveEventAddTableExt[] = {
     {MOVE_RAPID_SPIN, EventAddRapidSpinUpdated, "Moves/RapidSpin"},
+    {MOVE_BRICK_BREAK, EventAddBrickBreakUpdated, "Moves/BrickBreak"},
     {MOVE_DEFOG, EventAddDefogUpdated, "Moves/Defog"},
     {MOVE_FLYING_PRESS, EventAddFlyingPress, "Moves/FlyingPress"},
     {MOVE_MAT_BLOCK, EventAddMatBlock, "Moves/MatBlock"},
@@ -6071,6 +6073,9 @@ MoveEventAddTableExt moveEventAddTableExt[] = {
     {MOVE_CORE_ENFORCER, EventAddCoreEnforcer, "Moves/CoreEnforcer"},
     {MOVE_INSTRUCT, EventAddInstruct, "Moves/Instruct"},
     {MOVE_BEAK_BLAST, EventAddBeakBlast, "Moves/BeakBlast"},
+    {MOVE_AURORA_VEIL, EventAddAuroraVeil, "Moves/AuroraVeil"},
+    {MOVE_SHELL_TRAP, EventAddShellTrap, "Moves/ShellTrap"},
+    {MOVE_PSYCHIC_FANGS, EventAddBrickBreakUpdated, "Moves/BrickBreak"},
 
     {MOVE_PSYCHIC_TERRAIN, EventAddPsychicTerrain, "Moves/PsychicTerrain"},
 
@@ -6098,6 +6103,7 @@ PosEffectEventAddTableExt posEffectEventAddTableExt[] = {
     {POSEFF_BANEFUL_BUNKER, EventAddPosBanefulBunker, "Moves/BanefulBunker"},
     {POSEFF_LASER_FOCUS, EventAddPosLaserFocus, "Moves/LaserFocus"},
     {POSEFF_BEAK_BLAST, EventAddPosBeakBlast, "Moves/BeakBlast"},
+    {POSEFF_SHELL_TRAP, EventAddPosShellTrap, "Moves/ShellTrap"},
 };
 
 extern "C" void CMD_ACT_MoveAnimStart(BtlvScu * btlvScu, u32 attckViewPos, u32 defViewPos, u16 moveID, u32 moveTarget, u8 effectIndex, u8 zero);

@@ -531,6 +531,7 @@ extern "C" b32 CommonDamageRecoverCheck(ServerFlow* serverFlow, u32 pokemonSlot,
 extern "C" void CommonTypeRecoverHP(ServerFlow* serverFlow, u32 pokemonSlot, u32 hearPercent);
 extern "C" void CommonWeatherRecoveryAbility(ServerFlow* serverFlow, u32 pokemonSlot, WEATHER weather);
 extern "C" void CommonContactStatusAbility(ServerFlow* serverFlow, u32 currentSlot, CONDITION condition, ConditionData condData, u8 effectChance);
+extern "C" void CommonScreenEffect(ServerFlow* serverFlow, u32 pokemonSlot, MoveCategory category);
 
 extern "C" b32 AbilityEvent_RollEffectChance(ServerFlow* serverFlow, u32 effectChance);
 
@@ -567,5 +568,12 @@ extern "C" BtlServerWk* BattleServer_InitChangePokemonReq(BtlServerWk* result);
 extern "C" bool CMDCHECK_Make(BtlServerWk* btlServer, u32 state, void* cmdPtr, u32 cmdSize);
 extern "C" void MovePokemonTripleBattle1v1(ServerFlow* serverFlow); 
 extern "C" u32 RandomInRange(u32 min, u32 max);
+
+extern "C" u32 Handler_IsPosOpenForRevivedMon(ServerFlow * serverFlow);
+extern "C" void SortActionOrderBySpeed(ServerFlow * serverFlow, ActionOrderWork * actionOrder, u32 remainingActions);
+extern "C" b32 ActionOrder_InterruptReserve(ServerFlow * serverFlow, u32 pokemonSlot);
+extern "C" u32 ActionOrder_SendToLast(ServerFlow * serverFlow, u32 pokemonSlot);
+extern "C" ActionOrderWork* ActionOrder_SearchByMonID(ServerFlow* serverFlow, u32 battleSlot);
+extern "C" u32 ActionOrderTool_Interrupt(ServerFlow *serverFlow, ActionOrderWork *actionOrder, u32 startActOrderIdx);
 
 #endif // __SERVER_FLOW_H

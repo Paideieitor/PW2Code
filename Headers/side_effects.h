@@ -51,6 +51,7 @@ extern "C" BattleEventHandlerTableEntry* EventAddSideSwamp(u32 * handlerAmount);
 struct BattleEventItem;
 
 extern "C" u32 BattleSideStatus_GetCountFromBattleEventItem(BattleEventItem* item, u32 side);
+extern "C" u32 BattleSideStatus_IsEffectActive(u32 side, SIDE_EFFECT sideEffect);
 extern "C" void CommonCreateSideEffect(BattleEventItem* item, ServerFlow* serverFlow, u32 currentSlot, u32* work, u8 opposingSide, SIDE_EFFECT effect, ConditionData condData, u16 msgID);
 
 #define REMOVE_SIDE_EFFECT_SETUP(flags) flags[0] = 3; flags[1] = 0; flags[2] = 0
